@@ -1,4 +1,4 @@
-/**
+﻿/**
  * order.js — Order Form, CAPTCHA, Validation & Confirmation
  * FortunesReach Studios
  */
@@ -250,12 +250,12 @@
                     email:      email,
                     'Order ID':   orderId,
                     'Client':     name,
-                    'Phone':      ` ${phoneNum}`,
-                    'Package':    ` (${order.tierLabel || ''})`,
+                    'Phone':      `${phoneCode} ${phoneNum}`,
+                    'Package':    `${order.name || ''} (${order.tierLabel || ''})`,
                     'Base price': `$${(order.basePrice || 0).toLocaleString()}`,
                     'Add-ons':    extrasText,
                     'Total':      `$${(order.total || 0).toLocaleString()}`,
-                    'Delivery':   ` days`,
+                    'Delivery':   `${order.delivery || ''} days`,
                     'Message':    message,
                 })
             }).catch(() => {});
@@ -306,7 +306,6 @@
                     htmlContent: htmlBody,
                 })
             }).catch(() => {});
-        }
         }
 
         const overlay = document.getElementById('confirm-overlay');
