@@ -245,44 +245,22 @@
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({
                     access_key: W3F_KEY,
+
+                    // Routing & meta
                     subject: `New Order ${orderId} - ${order.name || ''} - FortunesReach Studios`,
-                    from_name: 'FortunesReach Studios Order Form',
+                    from_name: name,
 
-                    // Auto-reply to customer
-                    autoresponse: true,
-                    reply_to: email,
-                    autoresponse_subject: `Order received - ${orderId} - FortunesReach Studios`,
-                    autoresponse_message: [
-                        `Hi ${name},`,
-                        '',
-                        'Thank you for your order with FortunesReach Studios!',
-                        '',
-                        `Order ID : ${orderId}`,
-                        `Package  : ${order.name || ''} (${order.tierLabel || ''})`,
-                        `Total    : ${(order.total || 0).toLocaleString()}`,
-                        `Delivery : ${order.delivery || ''} days estimated`,
-                        `Add-ons  : ${extrasText}`,
-                        '',
-                        'What happens next:',
-                        '  1. George reviews your brief personally.',
-                        "  2. You'll hear back within 24 hours to confirm scope.",
-                        '  3. No payment taken until project is confirmed.',
-                        '',
-                        'Questions? Reply to this email.',
-                        '',
-                        '- George Kositsyn',
-                        'FortunesReach Studios / @topdeck0x',
-                        'fortunesreach0x@proton.me',
-                    ].join('\n'),
+                    // 'email' field = Web3Forms uses this to send the auto-reply to the customer
+                    email: email,
 
-                    // Owner notification fields
+                    // Owner notification fields (displayed in the email you receive)
                     'Order ID': orderId,
-                    'Client': `${name} <${email}>`,
+                    'Client': name,
                     'Phone': `${phoneCode} ${phoneNum}`,
                     'Package': `${order.name || ''} (${order.tierLabel || ''})`,
-                    'Base price': `${(order.basePrice || 0).toLocaleString()}`,
+                    'Base price': `$${(order.basePrice || 0).toLocaleString()}`,
                     'Add-ons': extrasText,
-                    'Total': `${(order.total || 0).toLocaleString()}`,
+                    'Total': `$${(order.total || 0).toLocaleString()}`,
                     'Delivery': `${order.delivery || ''} days`,
                     'Message': message,
                 })
