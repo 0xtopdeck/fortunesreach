@@ -245,26 +245,68 @@
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({
                     access_key: W3F_KEY,
-
-                    // Routing & meta
-                    subject: `New Order ${orderId} - ${order.name || ''} - FortunesReach Studios`,
-                    from_name: name,
-
-                    // 'email' field = Web3Forms uses this to send the auto-reply to the customer
-                    email: email,
-
-                    // Owner notification fields (displayed in the email you receive)
-                    'Order ID': orderId,
-                    'Client': name,
-                    'Phone': `${phoneCode} ${phoneNum}`,
-                    'Package': `${order.name || ''} (${order.tierLabel || ''})`,
+                    subject:    `New Order ${orderId} - ${order.name || ''} - FortunesReach Studios`,
+                    from_name:  name,
+                    email:      email,
+                    'Order ID':   orderId,
+                    'Client':     name,
+                    'Phone':      ` ${phoneNum}`,
+                    'Package':    ` (${order.tierLabel || ''})`,
                     'Base price': `$${(order.basePrice || 0).toLocaleString()}`,
-                    'Add-ons': extrasText,
-                    'Total': `$${(order.total || 0).toLocaleString()}`,
-                    'Delivery': `${order.delivery || ''} days`,
-                    'Message': message,
+                    'Add-ons':    extrasText,
+                    'Total':      `$${(order.total || 0).toLocaleString()}`,
+                    'Delivery':   ` days`,
+                    'Message':    message,
                 })
-            }).catch(() => { /* silent fail - overlay still shows */ });
+            }).catch(() => {});
+        }
+
+        // Brevo: branded confirmation email to customer (free, 300/day, no domain needed)
+        // Setup: brevo.com -> Settings -> API Keys -> Create API Key -> verify sender email
+        const BREVO_KEY = window.BREVO_KEY || '';
+        if (BREVO_KEY && BREVO_KEY !== 'YOUR_BREVO_API_KEY' && email) {
+            const htmlBody = [
+                '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"></head>',
+                '<body style="margin:0;padding:0;background:#f4f4f5;font-family:Helvetica Neue,Arial,sans-serif;">',
+                '<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 0;"><tr><td align="center">',
+                '<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">',
+                '<tr><td style="background:#0a0a0a;border-radius:14px 14px 0 0;padding:28px 40px;text-align:center;">',
+                '<div style="font-size:20px;font-weight:900;color:#fff;">FortunesReach<span style="color:#6366f1;">.</span>Studios</div>',
+                '<div style="font-size:10px;letter-spacing:0.18em;color:rgba(255,255,255,0.4);margin-top:5px;text-transform:uppercase;">@topdeck0x &middot; Kinetic Web Design</div>',
+                '</td></tr>',
+                '<tr><td style="background:linear-gradient(135deg,#4f46e5,#7c3aed);padding:2px;"></td></tr>',
+                '<tr><td style="background:#fff;padding:40px;border-radius:0 0 14px 14px;">',
+                '<div style="text-align:center;margin-bottom:24px;"><div style="display:inline-block;width:56px;height:56px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:50%;line-height:56px;font-size:24px;color:#fff;">&#10003;</div></div>',
+                '<h1 style="margin:0 0 8px;font-size:22px;font-weight:900;color:#0a0a0a;text-align:center;">Order received!</h1>',
+                `<p style="margin:0 0 28px;font-size:14px;color:#6b7280;text-align:center;line-height:1.6;">Hey <strong style="color:#0a0a0a;">${name}</strong>, thank you for placing your order.</p>`,
+                '<table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f8fb;border-radius:10px;border:1.5px solid #e5e7f0;margin-bottom:28px;"><tr><td style="padding:20px 24px;">',
+                '<div style="font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#6366f1;margin-bottom:12px;">Your Order</div>',
+                '<table width="100%" cellpadding="0" cellspacing="4">',
+                `<tr><td style="font-size:13px;color:#6b7280;padding-bottom:6px;">Package</td><td style="font-size:13px;font-weight:700;color:#0a0a0a;text-align:right;">${order.name || ''}</td></tr>`,
+                `<tr><td style="font-size:13px;color:#6b7280;padding-bottom:6px;">Add-ons</td><td style="font-size:13px;text-align:right;">${extrasText}</td></tr>`,
+                `<tr><td style="font-size:13px;color:#6b7280;padding-bottom:6px;">Delivery</td><td style="font-size:13px;text-align:right;">${order.delivery || ''} days est.</td></tr>`,
+                `<tr><td style="font-size:13px;color:#6b7280;border-top:1px solid #e5e7f0;padding-top:10px;">Order ID</td><td style="font-size:13px;font-weight:700;color:#4f46e5;text-align:right;border-top:1px solid #e5e7f0;padding-top:10px;">${orderId}</td></tr>`,
+                `<tr><td style="font-size:15px;font-weight:800;color:#0a0a0a;padding-top:8px;">Total</td><td style="font-size:18px;font-weight:900;color:#4f46e5;text-align:right;padding-top:8px;">$${(order.total||0).toLocaleString()}</td></tr>`,
+                '</table></td></tr></table>',
+                '<p style="font-size:13px;font-weight:700;text-transform:uppercase;color:#6b7280;margin:0 0 14px;">What happens next</p>',
+                '<p style="font-size:14px;color:#3a3a3a;line-height:1.7;margin:0 0 6px;">1. George reviews your order and brief personally.</p>',
+                '<p style="font-size:14px;color:#3a3a3a;line-height:1.7;margin:0 0 6px;">2. You will hear back within <strong>24 hours</strong> to confirm scope.</p>',
+                '<p style="font-size:14px;color:#3a3a3a;line-height:1.7;margin:0 0 28px;">3. No payment taken until project confirmed with you.</p>',
+                '<p style="font-size:12px;color:#9ca3af;text-align:center;margin:0;">Questions? Reply to this email.<br>FortunesReach Studios &middot; George Kositsyn &middot; @topdeck0x</p>',
+                '</td></tr><tr><td style="padding:18px 0;text-align:center;"><p style="font-size:11px;color:#9ca3af;margin:0;">fortunesreach0x@proton.me</p></td></tr>',
+                '</table></td></tr></table></body></html>'
+            ].join('');
+            fetch('https://api.brevo.com/v3/smtp/email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'api-key': BREVO_KEY },
+                body: JSON.stringify({
+                    sender:      { name: 'FortunesReach Studios', email: 'fortunesreach0x@proton.me' },
+                    to:          [{ email: email, name: name }],
+                    subject:     `Order received - ${orderId} - FortunesReach Studios`,
+                    htmlContent: htmlBody,
+                })
+            }).catch(() => {});
+        }
         }
 
         const overlay = document.getElementById('confirm-overlay');
