@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FortunesReach Studios - George Kositsyn · Kinetic Web Design</title>
+  <meta name="description"
+    content="George Kositsyn (@topdeck0x) - Web developer building kinetic, anti-grid digital experiences. Custom GSAP motion, React, data-driven UI. Based globally.">
+  <meta name="keywords"
+    content="web developer, kinetic design, GSAP animation, anti-grid, FortunesReach Studios, George Kositsyn">
+  <meta property="og:title" content="FortunesReach Studios - George Kositsyn">
+  <meta property="og:description"
+    content="I bypass template fatigue with levitating visual flow. Web developer and Data Analyst with 4 years of experience.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Hero geometric shapes */
+    .hero-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.042;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-shape-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+      top: -100px;
+      right: -80px;
+    }
+
+    .hero-shape-2 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #dc2626 0%, transparent 70%);
+      bottom: 10%;
+      right: 20%;
+    }
+
+    .hero-shape-3 {
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+      top: 30%;
+      left: 2%;
+    }
+
+    @keyframes floatShape {
+      from {
+        transform: translateY(0) scale(1);
+      }
+
+      to {
+        transform: translateY(-28px) scale(1.04);
+      }
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 44px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--clr-subtle);
+      font-weight: 500;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .about-quote {
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.45;
+      max-width: 760px;
+      margin: 0 auto 72px;
+      text-align: center;
+      padding: 0 48px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    #packages {
+      background: linear-gradient(180deg, #f8f8f8 0%, #fff 100%);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--clr-subtle);
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Magnetic Field Canvas -->
+  <div id="magnetic-field" aria-hidden="true"></div>
+
+  <!-- 
+       NAVIGATION
+   -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+
+    <!-- Logo links to home -->
+    <a href="index.html" class="nav-logo" id="nav-logo-link" aria-label="FortunesReach Studios home">
+      <img src="logo_edited_without_bg.png" alt="FortunesReach Studios logo" height="60" width="auto">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">FortunesReach</span>
+        <span class="nav-logo-handle">@topdeck0x</span>
+      </div>
+    </a>
+
+    <!-- Individual glass pill nav links -->
+    <ul class="nav-links" role="list">
+      <li>
+        <a href="#about" class="nav-pill" id="nav-about">About</a>
+      </li>
+      <li>
+        <a href="#story" class="nav-pill" id="nav-story">How I Work</a>
+      </li>
+      <li>
+        <a href="#packages" class="nav-pill" id="nav-services">Services</a>
+      </li>
+      <li>
+        <a href="#packages" class="nav-pill nav-pill-cta" id="nav-cta">Get a Quote</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- 
+       HERO
+   -->
+  <section id="hero" aria-labelledby="hero-heading">
+    <div class="hero-shape hero-shape-1 hero-float" aria-hidden="true"></div>
+    <div class="hero-shape hero-shape-2 hero-float" aria-hidden="true"></div>
+    <div class="hero-shape hero-shape-3 hero-float" aria-hidden="true"></div>
+
+    <p class="hero-eyebrow">FortunesReach Studios · Web Development</p>
+
+    <h1 class="hero-title" id="hero-heading">
+      Break<br>
+      <span class="accent">the grid.</span><br>
+      Build the future.
+    </h1>
+
+    <p class="hero-sub">
+      I bypass the 'template fatigue' of modern web development by using levitating visual flow to guide the human eye
+      exactly where you want it to go - making your business look like the market leader.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#packages" class="btn-primary" id="hero-cta">
+        View Packages
+        <span aria-hidden="true">&#8594;</span>
+      </a>
+      <a href="#story" class="btn-secondary" id="hero-learn">
+        How I work
+      </a>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 
+       ABOUT - Multiple glass panels (stacked)
+   -->
+  <section id="about" aria-labelledby="about-heading">
+
+    <div class="about-header reveal" style="text-align:center;padding:0 48px;">
+      <span class="section-eyebrow">George Kositsyn</span>
+      <h2 class="section-title" id="about-heading" style="text-align:center;max-width:none;">
+        Not just a developer.<br>A digital architect.
+      </h2>
+    </div>
+
+    <p class="about-quote reveal">
+      "I defy traditional layouts to elevate your brand's perceived value - capturing 2x more user attention through
+      organic, kinetic motion."
+    </p>
+
+    <div class="about-grid">
+
+      <!-- Panel 1 - Who I am (rose glow) -->
+      <div class="glass-panel panel-glow-blue about-panel" id="panel-who">
+        <span class="panel-label">Who I am</span>
+        <h3>Web Developer &amp; Data Analyst</h3>
+        <p>
+          4 years of hands-on experience across development, analysis, and database administration.
+          I bridge the gap between high-end motion design and serious technical logic - building
+          kinetic websites that are digital experiences, not just pages.
+        </p>
+        <div class="stats-row">
+          <div class="stat"><span class="stat-num">4+</span><span class="stat-label">Years experience</span></div>
+          <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Projects delivered</span></div>
+          <div class="stat"><span class="stat-num">1.5M</span><span class="stat-label">Campaign leads</span></div>
+        </div>
+      </div>
+
+      <!-- Panel 2 - Campaign expertise (cyan glow) -->
+      <div class="glass-panel panel-glow-cyan about-panel" id="panel-campaign">
+        <span class="panel-label">Campaign Execution</span>
+        <h3>S&amp;P 100 Level Scale</h3>
+        <p>
+          Senior campaign executioner with <strong>1.5 million existing leads</strong> - I've sent
+          campaigns at the scale of S&amp;P 100 companies. I don't just design interfaces;
+          I architect entire user funnels that convert.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Email campaigns</span>
+          <span class="tag">Lead generation</span>
+          <span class="tag">Conversion funnels</span>
+          <span class="tag">Analytics</span>
+        </div>
+      </div>
+
+      <!-- Panel 3 - Tech stack (violet glow) -->
+      <div class="glass-panel panel-glow-violet about-panel" id="panel-stack">
+        <span class="panel-label">Technical Stack</span>
+        <h3>Code that most devs can't touch</h3>
+        <p>
+          React, GSAP, Three.js on the frontend. Python (data science &amp; ML) for smart components.
+          Need a predictive calculator, a data-driven dashboard, or an AI-integrated UI?
+          With my Data Science background, I'm here to help you stand out.
+        </p>
+        <div class="tag-row">
+          <span class="tag">React</span>
+          <span class="tag">GSAP</span>
+          <span class="tag">Three.js</span>
+          <span class="tag">Python / ML</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Node.js</span>
+        </div>
+      </div>
+
+      <!-- Panel 4 - Philosophy (amber glow) -->
+      <div class="glass-panel panel-glow-amber about-panel" id="panel-philosophy">
+        <span class="panel-label">The 0x Philosophy</span>
+        <h3>No templates. Just high-performance code.</h3>
+        <p>
+          Standard grids are for 2010. I build for 2026 - where every element floats, moves, and
+          reacts organically to the user's scroll. The result? Your brand stops the scroll and
+          forces attention, because they've never seen a layout move quite like yours.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 
+       STORY / SERVICES DESCRIPTION
+   -->
+  <section id="story" aria-labelledby="story-heading">
+    <div class="section-container">
+      <div class="about-header" style="max-width:600px;">
+        <span class="section-eyebrow">The approach</span>
+        <h2 class="section-title" id="story-heading" style="text-align:center;">
+          Honest about what I do.
+        </h2>
+        <p class="section-body" style="max-width:600px;margin:0 auto;text-align:center;">
+          Let's be honest: most websites are just boring collections of boxes. In a world of 'template fatigue',
+          if your site looks like everyone else's, your brand is invisible. I'm here to break the grid.
+        </p>
+      </div>
+
+      <div class="story-grid">
+
+        <div class="glass-panel panel-glow-emerald story-panel" id="card-kinetic">
+          <h3>What exactly is 'kinetic' design?</h3>
+          <p>
+            It's an anti-grid approach to the web. Instead of static blocks, I use GSAP and React
+            to create layouts that feel alive. It's about stopping the scroll and forcing
+            the user to pay attention - because they've never seen a layout move quite like yours.
+          </p>
+        </div>
+
+        <div class="glass-panel panel-glow-blue story-panel" id="card-0x">
+          <h3>What does '0x' stand for?</h3>
+          <p>
+            I'm not just a designer who knows some CSS. With a background in Data Science and
+            Machine Learning (Python), I can build <strong>smart components</strong> that most
+            web devs can't touch. Custom predictive calculators, data-driven dashboards,
+            AI-integrated UIs - I've got you covered.
+          </p>
+        </div>
+
+        <div class="glass-panel panel-glow-fuchsia story-panel" id="card-startup">
+          <h3>Who is this for?</h3>
+          <p>
+            Whether you're a startup looking to disrupt or a creative agency that needs to look elite,
+            I bridge the gap between high-end motion design and serious technical logic.
+            Your next site won't look like anyone else's.
+          </p>
+        </div>
+
+        <div class="glass-panel panel-glow-orange story-panel" id="card-2026">
+          <h3>Standard grids are for 2010.</h3>
+          <p>
+            I build anti-grid layouts that defy convention. Floating elements, kinetic scroll
+            sequences, levitating panels - these aren't gimmicks. They are deliberate design
+            tools that capture attention and elevate your brand's perceived value instantly.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+       PACKAGES
+   -->
+  <section id="packages" aria-labelledby="packages-heading">
+    <div class="section-container">
+
+      <div class="packages-intro" id="packages-intro-block">
+        <span class="section-eyebrow">Services &amp; Pricing</span>
+        <h2 class="section-title" id="packages-heading">
+          Choose your build.
+        </h2>
+        <p class="section-body" style="text-align:center;margin:0 auto;">
+          One mission - make your brand impossible to ignore.
+          Select a package below, then customise with optional add-ons.
+        </p>
+      </div>
+
+      <!-- Cards rendered by packages.js -->
+      <div class="packages-grid" id="packages-grid" role="list" aria-label="Service packages"></div>
+
+    </div>
+  </section>
+
+  <!-- 
+       EXTRAS
+   -->
+  <section id="extras" aria-labelledby="extras-heading" aria-live="polite">
+    <div class="extras-container">
+      <div class="extras-header">
+        <h3 id="extras-heading">Optional Add-ons</h3>
+        <p>Customise your package. Total updates in real-time.</p>
+      </div>
+      <div class="glass-panel panel-glow-violet extras-panel" id="extras-panel">
+        <div id="extras-list" role="group" aria-label="Optional add-ons"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+       FOOTER
+   -->
+  <footer role="contentinfo">
+    <a href="index.html" class="footer-brand" aria-label="FortunesReach Studios home">
+      <img src="logo_edited_without_bg.png" alt="FortunesReach logo" height="60" width="auto">
+      <span>FortunesReach Studios</span>
+    </a>
+    <p class="footer-copy">© 2026 FortunesReach Studios. George Kositsyn · @topdeck0x</p>
+  </footer>
+
+  <!-- 
+       STICKY PRICE BAR
+   -->
+  <div id="price-bar" role="complementary" aria-label="Order summary" aria-live="polite">
+    <div class="price-bar-info">
+      <span class="price-bar-pkg" id="bar-pkg">No package selected</span>
+      <div>
+        <div class="price-bar-total" id="bar-total">-</div>
+        <div class="price-bar-delivery" id="bar-delivery"></div>
+      </div>
+    </div>
+    <button class="btn-order" id="btn-place-order" aria-label="Proceed to order form">
+      Place Order &#8594;
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+    crossorigin="anonymous"></script>
+  <script src="packages.js"></script>
+  <script src="animations.js"></script>
+  <script src="cursor.js"></script>
+
+</body>
+
+</html>
